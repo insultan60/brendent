@@ -1,10 +1,16 @@
 import type { Metadata } from 'next';
+import { alexandriaHub as hub } from '@/mocks/cityHubs';
 export { default } from '@/views/alexandria/page';
 
 export const metadata: Metadata = {
-  title: 'Alexandria, VA Homes for Sale & Neighborhood Guide',
-  description:
-    'Explore Alexandria, Virginia: homes for sale, rentals, schools, market trends and local advice from DMV Realtor Brandon Wilson.',
+  title: { absolute: hub.meta.title },
+  description: hub.meta.description,
   alternates: { canonical: '/alexandria' },
-  openGraph: { type: 'website', siteName: 'BW Metro Properties', url: '/alexandria', title: 'Alexandria, VA Homes for Sale & Neighborhood Guide', description: 'Explore Alexandria, Virginia: homes for sale, rentals, schools, market trends and local advice from DMV Realtor Brandon Wilson.' },
+  openGraph: {
+    type: 'website',
+    siteName: 'BW Metro Properties',
+    url: '/alexandria',
+    title: hub.meta.ogTitle,
+    description: hub.meta.ogDescription,
+  },
 };

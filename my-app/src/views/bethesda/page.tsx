@@ -24,6 +24,8 @@ import {
   schools,
   schoolsCopy,
 } from '@/mocks/bethesdaData';
+import CityHubSection from '@/views/city-hub/CityHubSection';
+import { bethesdaHub } from '@/mocks/cityHubs';
 import type { Listing } from '@/views/properties/types';
 
 // Brandon's IDX listings shown on this page.
@@ -37,6 +39,7 @@ export default function Bethesda() {
       <NavbarV2 linkBase="/" homeHref="/" />
       <main>
         <BethesdaHero />
+        <CityHubSection hub={bethesdaHub} />
         <AreaQuickNav areas={areaOptions} defaultLabel="Bethesda" />
         <AreaListings
           id="featured-listings"

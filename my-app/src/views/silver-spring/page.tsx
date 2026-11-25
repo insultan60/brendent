@@ -24,6 +24,8 @@ import {
   schools,
   schoolsCopy,
 } from '@/mocks/silverSpringData';
+import CityHubSection from '@/views/city-hub/CityHubSection';
+import { silverSpringHub } from '@/mocks/cityHubs';
 import type { Listing } from '@/views/properties/types';
 
 // Brandon's IDX listings shown on this page.
@@ -37,6 +39,7 @@ export default function SilverSpring() {
       <NavbarV2 linkBase="/" homeHref="/" />
       <main>
         <SilverSpringHero />
+        <CityHubSection hub={silverSpringHub} />
         <AreaQuickNav areas={areaOptions} defaultLabel="Silver Spring" />
         <AreaListings
           id="featured-listings"

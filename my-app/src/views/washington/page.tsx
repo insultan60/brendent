@@ -6,7 +6,6 @@ import FooterV2 from '@/views/home-v2/components/FooterV2';
 import CtaV2 from '@/views/home-v2/components/CtaV2';
 import WashingtonHero from '@/views/washington/components/WashingtonHero';
 import AreaQuickNav from '@/views/washington/components/AreaQuickNav';
-import Neighborhoods from '@/views/washington/components/Neighborhoods';
 import AreaListings from '@/views/washington/components/AreaListings';
 import MarketReport from '@/views/washington/components/MarketReport';
 import SchoolsInArea from '@/views/washington/components/SchoolsInArea';
@@ -16,6 +15,8 @@ import {
   rentalListingsLead,
   saleListingsLead,
 } from '@/mocks/washingtonData';
+import CityHubSection from '@/views/city-hub/CityHubSection';
+import { washingtonHub } from '@/mocks/cityHubs';
 import type { Listing } from '@/views/properties/types';
 
 // Brandon's IDX listings shown on this page.
@@ -29,8 +30,8 @@ export default function Washington() {
       <NavbarV2 linkBase="/" homeHref="/" />
       <main>
         <WashingtonHero />
+        <CityHubSection hub={washingtonHub} />
         <AreaQuickNav />
-        <Neighborhoods />
         <AreaListings
           id="featured-listings"
           index="02"

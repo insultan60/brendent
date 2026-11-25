@@ -1,5 +1,6 @@
 import { ArrowDown, MapPin } from 'lucide-react';
 import { arlingtonHero } from '@/mocks/arlingtonData';
+import { arlingtonHub as hub } from '@/mocks/cityHubs';
 import { CtaButton, Eyebrow, GhostButton } from '@/views/home-v2/components/shared';
 
 export default function ArlingtonHero() {
@@ -10,7 +11,7 @@ export default function ArlingtonHero() {
               fetchPriority="high"
               decoding="async"
         src={arlingtonHero.image}
-        alt="The Arlington, Virginia skyline and Potomac riverfront at dusk — the area guide market served by BW Metro Properties"
+        alt={hub.hero.alt}
         title="Arlington, VA Area Guide — BW Metro Properties"
         className="v2-kenburns absolute inset-0 h-full w-full object-cover object-top"
       />
@@ -28,10 +29,10 @@ export default function ArlingtonHero() {
           <div className="v2-rise max-w-3xl">
             <Eyebrow tone="light">{arlingtonHero.eyebrow}</Eyebrow>
             <h1 className="text-scrim mt-7 font-heading text-[48px] font-normal leading-[0.96] tracking-[-0.03em] text-background-50 md:text-[88px] lg:text-[108px]">
-              Welcome to <em className="italic text-background-100">Arlington</em>
+              {hub.hero.lead} <em className="italic text-background-100">{hub.hero.accent}</em>
             </h1>
             <p className="mt-7 max-w-2xl text-[15px] leading-relaxed text-background-100 [text-shadow:0_1px_16px_rgba(0,0,0,0.45)] md:text-[17px]">
-              {arlingtonHero.text}
+              {hub.hero.text}
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-3">
               <CtaButton href={arlingtonHero.primaryCta.href}>{arlingtonHero.primaryCta.label}</CtaButton>
@@ -55,17 +56,6 @@ export default function ArlingtonHero() {
         </div>
 
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <div
-            className="v2-rise grid w-full max-w-3xl grid-cols-2 gap-x-6 gap-y-7 sm:grid-cols-4"
-            style={{ animationDelay: '340ms' }}
-          >
-            {arlingtonHero.stats.map((stat) => (
-              <div key={stat.label} className="border-t border-background-50/20 pt-4">
-                <p className="font-heading text-[30px] leading-none text-background-50 md:text-[34px]">{stat.value}</p>
-                <p className="mt-2.5 text-[11px] uppercase tracking-[0.18em] text-background-200/80">{stat.label}</p>
-              </div>
-            ))}
-          </div>
 
           <div className="hidden shrink-0 items-center gap-4 lg:flex">
             <span className="text-[10px] font-semibold uppercase tracking-[0.34em] text-background-200/80">

@@ -1,10 +1,16 @@
 import type { Metadata } from 'next';
+import { washingtonHub as hub } from '@/mocks/cityHubs';
 export { default } from '@/views/washington/page';
 
 export const metadata: Metadata = {
-  title: 'Washington, DC Homes for Sale & Neighborhood Guide',
-  description:
-    'Explore Washington DC: homes for sale, rentals, neighborhoods, schools, market trends and local advice from DMV Realtor Brandon Wilson.',
+  title: { absolute: hub.meta.title },
+  description: hub.meta.description,
   alternates: { canonical: '/washington' },
-  openGraph: { type: 'website', siteName: 'BW Metro Properties', url: '/washington', title: 'Washington, DC Homes for Sale & Neighborhood Guide', description: 'Explore Washington DC: homes for sale, rentals, neighborhoods, schools, market trends and local advice from DMV Realtor Brandon Wilson.' },
+  openGraph: {
+    type: 'website',
+    siteName: 'BW Metro Properties',
+    url: '/washington',
+    title: hub.meta.ogTitle,
+    description: hub.meta.ogDescription,
+  },
 };

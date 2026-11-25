@@ -24,6 +24,8 @@ import {
   schools,
   schoolsCopy,
 } from '@/mocks/arlingtonData';
+import CityHubSection from '@/views/city-hub/CityHubSection';
+import { arlingtonHub } from '@/mocks/cityHubs';
 import type { Listing } from '@/views/properties/types';
 
 // Brandon's IDX listings shown on this page.
@@ -37,6 +39,7 @@ export default function Arlington() {
       <NavbarV2 linkBase="/" homeHref="/" />
       <main>
         <ArlingtonHero />
+        <CityHubSection hub={arlingtonHub} />
         <AreaQuickNav areas={areaOptions} defaultLabel="Arlington" />
         <AreaListings
           id="featured-listings"

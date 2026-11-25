@@ -25,6 +25,8 @@ import {
   schools,
   schoolsCopy,
 } from '@/mocks/alexandriaData';
+import CityHubSection from '@/views/city-hub/CityHubSection';
+import { alexandriaHub } from '@/mocks/cityHubs';
 import type { Listing } from '@/views/properties/types';
 
 // Brandon's IDX listings shown on this page.
@@ -38,6 +40,7 @@ export default function Alexandria() {
       <NavbarV2 linkBase="/" homeHref="/" />
       <main>
         <AlexandriaHero />
+        <CityHubSection hub={alexandriaHub} />
         <AreaQuickNav areas={areaOptions} defaultLabel="Alexandria" />
         <AreaListings
           id="featured-listings"
