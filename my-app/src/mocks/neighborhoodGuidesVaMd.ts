@@ -744,8 +744,10 @@ export const downtownBethesda: NeighborhoodGuide = {
     paragraphs: ['Brandon Wilson is licensed in Maryland, DC and Virginia, so he can set downtown Bethesda beside Metro-served areas in all three on one budget. If you want a downtown Bethesda real estate agent who can explain Maryland’s resale package and closing taxes before you offer, start here.'],
   },
   nearby: [
+    { name: 'Edgemoor', text: 'Residential streets just west of downtown' },
+    { name: 'Kenwood', text: 'Detached houses on tree-lined streets to the northwest' },
+    { name: 'Friendship Heights', text: 'Across the DC line to the south, one stop away on the Red Line' },
     { name: 'Downtown Silver Spring', text: 'To the northeast on the Red Line' },
-    { name: 'Georgetown', text: 'At the southern end of the Capital Crescent Trail' },
   ],
   faqTitle: 'Downtown Bethesda FAQ',
   faqs: [

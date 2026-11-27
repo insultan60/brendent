@@ -60,15 +60,17 @@ const nextConfig: NextConfig = {
       // The Shaw guide now lives under /neighborhoods; keep the old addresses working.
       ...['/shaw-u-street-corridor', '/washington/shaw-u-street-corridor'].map((source) => ({
         source,
-        destination: '/neighborhoods/shaw-u-street',
+        destination: '/washington/shaw-u-street',
         permanent: true,
       })),
       // Capitol Riverfront is covered on the Navy Yard guide (the BID renamed itself).
       ...['/neighborhoods/capitol-riverfront', '/capitol-riverfront'].map((source) => ({
         source,
-        destination: '/neighborhoods/navy-yard',
+        destination: '/washington/navy-yard',
         permanent: true,
       })),
+      // Neighborhood guides moved under their city (silo structure, Nov 2026).
+      ...([['capitol-hill','/washington/capitol-hill'],['georgetown','/washington/georgetown'],['old-town-alexandria','/alexandria/old-town-alexandria'],['dupont-circle','/washington/dupont-circle'],['adams-morgan','/washington/adams-morgan'],['national-landing','/arlington/national-landing'],['logan-circle','/washington/logan-circle'],['navy-yard','/washington/navy-yard'],['del-ray','/alexandria/del-ray'],['shaw-u-street','/washington/shaw-u-street'],['columbia-heights','/washington/columbia-heights'],['clarendon','/arlington/clarendon'],['potomac-yard','/alexandria/potomac-yard'],['rosslyn','/arlington/rosslyn'],['ballston','/arlington/ballston'],['downtown-bethesda','/bethesda/downtown-bethesda'],['downtown-silver-spring','/silver-spring/downtown-silver-spring'],['rosemont','/alexandria/rosemont'],['kenwood','/bethesda/kenwood'],['edgemoor','/bethesda/edgemoor'],['woodley-park','/washington/woodley-park'],['shirlington','/arlington/shirlington'],['mount-pleasant','/washington/mount-pleasant'],['foxhall','/washington/foxhall'],['cleveland-park','/washington/cleveland-park'],['kalorama','/washington/kalorama'],['chevy-chase-dc','/washington/chevy-chase-dc'],['palisades','/washington/palisades'],['forest-hills','/washington/forest-hills'],['friendship-heights-dc','/washington/friendship-heights-dc'],['west-end-foggy-bottom','/washington/west-end-foggy-bottom'],['spring-valley','/washington/spring-valley']] as const).map(([slug, to]) => ({ source: `/neighborhoods/${slug}`, destination: to, permanent: true })),
     ];
   },
 };

@@ -5,6 +5,26 @@ import { ArrowUpRight } from 'lucide-react';
 import Reveal from '@/components/base/Reveal';
 import { useReveal } from '@/hooks/useReveal';
 import { hub, routeForName, type NeighborhoodGuide } from '@/mocks/neighborhoodsData';
+import { CITY_LABEL, GUIDE_CITY, guidePath } from '@/mocks/guidePaths';
+
+/** Cross-city links allowed by the silo plan, only where the areas touch. */
+const CROSS_CITY = new Set([
+  'friendship-heights-dc>downtown-bethesda', 'downtown-bethesda>friendship-heights-dc',
+  'chevy-chase-dc>downtown-bethesda', 'chevy-chase-dc>kenwood', 'chevy-chase-dc>edgemoor',
+  'kenwood>chevy-chase-dc', 'edgemoor>chevy-chase-dc', 'downtown-bethesda>chevy-chase-dc',
+  'georgetown>rosslyn', 'rosslyn>georgetown',
+  'national-landing>potomac-yard', 'potomac-yard>national-landing',
+]);
+
+/** A nearby card links only within its own city, or across a touching border. */
+function nearbyHref(from: string, name: string): string | undefined {
+  const href = routeForName(name);
+  if (!href) return undefined;
+  const city = GUIDE_CITY[from];
+  const [, toCity, toSlug] = href.split(/[/#]/);
+  if (toCity === city) return href;
+  return toSlug && CROSS_CITY.has(`${from}>${toSlug}`) ? href : undefined;
+}
 import NavbarV2 from '@/views/home-v2/components/NavbarV2';
 import FooterV2 from '@/views/home-v2/components/FooterV2';
 import { CtaButton, GhostButton } from '@/views/home-v2/components/shared';
@@ -14,7 +34,9 @@ import { Faq, GuideCta, GuideHero, GuideSchema, Prose, SectionTitle } from './co
 
 export default function NeighborhoodGuidePage({ guide }: { guide: NeighborhoodGuide }) {
   useReveal();
-  const path = `${hub.path}/${guide.slug}`;
+  const path = guidePath(guide.slug);
+  const citySlug = GUIDE_CITY[guide.slug];
+  const cityLabel = CITY_LABEL[citySlug];
   const match = useCallback((l: Listing) => l.state === guide.listings.state && guide.listings.zips.includes(l.zip), [guide]);
 
   return (
@@ -23,6 +45,7 @@ export default function NeighborhoodGuidePage({ guide }: { guide: NeighborhoodGu
         crumbs={[
           { label: 'Home', path: '' },
           { label: 'Neighborhoods', path: hub.path },
+          { label: cityLabel, path: `/${citySlug}` },
           { label: guide.name, path },
         ]}
         faqs={guide.faqs}
@@ -35,7 +58,7 @@ export default function NeighborhoodGuidePage({ guide }: { guide: NeighborhoodGu
           text={guide.hero.text}
           image={guide.hero.image}
           imageAlt={guide.hero.imageAlt}
-          crumbs={[{ label: 'Home', href: '/' }, { label: 'Neighborhoods', href: hub.path }, { label: guide.name }]}
+          crumbs={[{ label: 'Home', href: '/' }, { label: 'Neighborhoods', href: hub.path }, { label: cityLabel, href: `/${citySlug}` }, { label: guide.name }]}
           primary={{ label: guide.hero.listingsLabel, href: '#listings' }}
           secondary={{ label: 'Talk With Brandon', href: '/get-in-touch' }}
         />
@@ -170,7 +193,7 @@ export default function NeighborhoodGuidePage({ guide }: { guide: NeighborhoodGu
             </SectionTitle>
             <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {guide.nearby.map((n) => {
-                const href = routeForName(n.name);
+                const href = nearbyHref(guide.slug, n.name);
                 return (
                   <li key={n.name} className="rounded-[20px] border border-background-200 bg-background-100 p-6">
                     <h3 className="font-heading text-[20px] text-foreground-950">

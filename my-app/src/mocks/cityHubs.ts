@@ -1,3 +1,4 @@
+import { guidePath } from './guidePaths';
 /**
  * City hub copy (November 2026 briefs) for /washington, /arlington,
  * /alexandria, /bethesda and /silver-spring. Rendered by
@@ -32,7 +33,7 @@ const MD_FIRST = { title: 'First-time buyers', text: 'Maryland has its own assis
 const MD_FAQ_FIRST = { q: 'What help is there for first-time buyers in Maryland?', a: 'The Maryland Mortgage Program offers assistance for eligible buyers. Income limits and funding change often, so confirm current terms with a participating lender.' };
 const WALK = 'Measure the walk from the home you like to the station you would use. Metro lines and service patterns change, so confirm routes on the WMATA site.';
 
-const h = (name: string, slug: string): HubLink => ({ name, href: `/neighborhoods/${slug}` });
+const h = (name: string, slug: string): HubLink => ({ name, href: guidePath(slug) });
 
 export const washingtonHub: CityHub = {
   slug: 'washington',
@@ -100,7 +101,7 @@ export const washingtonHub: CityHub = {
   know: {
     title: 'What to Know Before You Buy in Washington DC',
     items: [
-      { title: 'Historic districts', text: 'Large parts of the city sit inside historic districts, including areas covered by our [Georgetown](/neighborhoods/georgetown), [Capitol Hill](/neighborhoods/capitol-hill), [Kalorama](/neighborhoods/kalorama) and [Foxhall](/neighborhoods/foxhall) guides. Exterior work that shows from the street, such as windows, additions and demolition, usually goes through review by DC’s Historic Preservation Office. Interior work generally does not, but building permits still apply. Ask which district covers the address before you plan a project.' },
+      { title: 'Historic districts', text: 'Large parts of the city sit inside historic districts, including areas covered by our [Georgetown](/washington/georgetown), [Capitol Hill](/washington/capitol-hill), [Kalorama](/washington/kalorama) and [Foxhall](/washington/foxhall) guides. Exterior work that shows from the street, such as windows, additions and demolition, usually goes through review by DC’s Historic Preservation Office. Interior work generally does not, but building permits still apply. Ask which district covers the address before you plan a project.' },
       { title: 'Parking', text: 'DC’s Residential Parking Permit program covers most residential blocks, and the rules differ by zone. If a home has no garage or parking pad, check the zone and the block before you commit.' },
       { title: 'Condos and co-ops', text: 'A condo buyer owns the unit. A co-op buyer owns shares in a corporation that owns the building, and the board usually approves buyers. Financing and monthly costs differ, so read the building documents and ask early about fees, reserves and special assessments.' },
       { title: 'Taxes and first-time buyer help', text: 'DC offers a homestead deduction for owner-occupants, and the Home Purchase Assistance Program (HPAP) may help some first-time buyers. Income limits and funding change often, so confirm current terms with the DC Office of Tax and Revenue and a participating lender.' },
@@ -279,7 +280,7 @@ export const alexandriaHub: CityHub = {
   know: {
     title: 'What to Know Before You Buy in Alexandria',
     items: [
-      { title: 'Taxes and zoning', text: 'Because Alexandria is an independent city, the city sets real estate taxes and zoning. Our [Old Town guide](/neighborhoods/old-town-alexandria) explains the city’s tax rate, and our [Del Ray guide](/neighborhoods/del-ray) covers Alexandria’s zoning case.' },
+      { title: 'Taxes and zoning', text: 'Because Alexandria is an independent city, the city sets real estate taxes and zoning. Our [Old Town guide](/alexandria/old-town-alexandria) explains the city’s tax rate, and our [Del Ray guide](/alexandria/del-ray) covers Alexandria’s zoning case.' },
       { title: 'Historic review', text: 'Much of Old Town is a historic district, so exterior changes there usually need city review. Check the address before you plan a project.' },
       { title: 'Condos and VA loans', text: 'Carlyle and Potomac Yard hold many of the condos, and a VA loan needs an approved building. Brandon checks approval status early. His Virginia license covers the whole state.' },
       { title: 'Federal and military commutes', text: 'Alexandria sits between the Pentagon and Fort Belvoir, and Carlyle is beside the U.S. Patent and Trademark Office. Brandon is a Military Relocation Professional (MRP) and can compare the commute from each area.' },
@@ -395,7 +396,7 @@ export const bethesdaHub: CityHub = {
   faqs: [
     { q: 'Is Bethesda in DC or Maryland?', a: 'Maryland. Bethesda is an unincorporated community in Montgomery County, just northwest of DC, so county and state rules apply.' },
     { q: 'What is the Purple Line, and when will it open?', a: 'It is a 16-mile light-rail line from Bethesda to New Carrollton with 21 stations, connecting to the Red Line at Bethesda and Silver Spring. State officials project opening in late 2027, and the date has slipped before.' },
-    { q: 'What is the difference between Chevy Chase DC and Chevy Chase, Maryland?', a: 'Western Avenue divides them. The DC side has DC taxes and DC permit rules, and the Maryland side has its own market. Our [Chevy Chase DC guide](/neighborhoods/chevy-chase-dc) explains the line.' },
+    { q: 'What is the difference between Chevy Chase DC and Chevy Chase, Maryland?', a: 'Western Avenue divides them. The DC side has DC taxes and DC permit rules, and the Maryland side has its own market. Our [Chevy Chase DC guide](/washington/chevy-chase-dc) explains the line.' },
     MD_FAQ_FIRST,
   ],
   cta: {
