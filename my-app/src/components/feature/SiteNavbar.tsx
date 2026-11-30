@@ -25,6 +25,23 @@ interface SiteNavbarProps {
  * Scrolling adds a shadow and a reading-progress hairline along the bottom
  * edge; nothing else moves, so the bar never reflows the page under it.
  */
+
+const AREA_CITIES = [
+  { prefix: '/washington/', label: 'Washington, DC', href: '/washington' },
+  { prefix: '/arlington/', label: 'Arlington, VA', href: '/arlington' },
+  { prefix: '/alexandria/', label: 'Alexandria, VA', href: '/alexandria' },
+  { prefix: '/bethesda/', label: 'Bethesda, MD', href: '/bethesda' },
+  { prefix: '/silver-spring/', label: 'Silver Spring, MD', href: '/silver-spring' },
+];
+
+/** Splits a long area menu into one column per city guide, A to Z. */
+function groupAreas(children: { label: string; href: string }[]) {
+  return AREA_CITIES.map((c) => ({
+    ...c,
+    items: children.filter((ch) => ch.href.startsWith(c.prefix)).sort((a, b) => a.label.localeCompare(b.label)),
+  }));
+}
+
 export default function SiteNavbar({ linkBase = '', homeHref = '#top' }: SiteNavbarProps) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
@@ -154,6 +171,56 @@ export default function SiteNavbar({ linkBase = '', homeHref = '#top' }: SiteNav
                       <span className={railClass(active)} aria-hidden="true" />
                     </button>
 
+                    {link.children.length > 12 ? (
+                      <div
+                        className={`fixed inset-x-0 top-[50px] z-50 px-5 pt-[40px] transition-all duration-300 md:px-10 ${
+                          open
+                            ? 'pointer-events-auto translate-y-0 opacity-100'
+                            : 'pointer-events-none translate-y-1 opacity-0'
+                        }`}
+                      >
+                        <div className="mx-auto max-h-[calc(100vh-120px)] max-w-[1180px] overflow-y-auto rounded-2xl border border-background-50/12 bg-foreground-950 p-6 shadow-[0_30px_60px_-30px_rgba(0,0,0,1)] xl:p-8">
+                          <div className="grid grid-cols-5 gap-6 xl:gap-8">
+                            {groupAreas(link.children).map((g) => (
+                              <div key={g.label}>
+                                <Link
+                                  href={g.href}
+                                  onClick={closeMenu}
+                                  className="block border-b border-background-50/15 pb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-primary-400 hover:text-background-50"
+                                >
+                                  {g.label}
+                                </Link>
+                                <ul className="mt-3 space-y-1">
+                                  {g.items.map((child) => (
+                                    <li key={child.href}>
+                                      <Link
+                                        href={child.href}
+                                        onClick={closeMenu}
+                                        aria-current={isCurrent(child.href) ? 'page' : undefined}
+                                        className={`block py-1 text-[13.5px] leading-snug transition-colors hover:text-background-50 ${
+                                          isCurrent(child.href) ? 'text-primary-400' : 'text-background-200'
+                                        }`}
+                                      >
+                                        {child.label}
+                                      </Link>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            ))}
+                          </div>
+                          <div className="mt-6 border-t border-background-50/10 pt-5">
+                            <Link
+                              href="/neighborhoods"
+                              onClick={closeMenu}
+                              className="text-[11px] font-semibold uppercase tracking-[0.2em] text-background-100 hover:text-background-50"
+                            >
+                              All neighborhoods &rarr;
+                            </Link>
+                          </div>
+                        </div>
+                      </div>
+                    ) : (
                     <div
                       className={`absolute left-1/2 top-full z-50 w-[268px] -translate-x-1/2 pt-5 transition-all duration-300 ${
                         open
@@ -183,6 +250,7 @@ export default function SiteNavbar({ linkBase = '', homeHref = '#top' }: SiteNav
                         ))}
                       </div>
                     </div>
+                    )}
                   </div>
                 );
               }
