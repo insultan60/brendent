@@ -179,41 +179,63 @@ export default function SiteNavbar({ linkBase = '', homeHref = '#top' }: SiteNav
                             : 'pointer-events-none translate-y-1 opacity-0'
                         }`}
                       >
-                        <div className="mx-auto max-h-[calc(100vh-120px)] max-w-[1180px] overflow-y-auto rounded-2xl border border-background-50/12 bg-foreground-950 p-6 shadow-[0_30px_60px_-30px_rgba(0,0,0,1)] xl:p-8">
-                          <div className="grid grid-cols-5 gap-6 xl:gap-8">
-                            {groupAreas(link.children).map((g) => (
-                              <div key={g.label}>
+                        <div className="mx-auto max-h-[calc(100vh-110px)] max-w-[1240px] overflow-y-auto rounded-[22px] border border-background-50/10 bg-foreground-950/[0.97] shadow-[0_40px_80px_-30px_rgba(0,0,0,1)] backdrop-blur-xl">
+                          <div className="grid grid-cols-[2.1fr_1fr_1fr_1fr_1fr] divide-x divide-background-50/[0.07] px-4 py-7 xl:py-8">
+                            {groupAreas(link.children).map((g, gi) => (
+                              <div key={g.label} className="px-5 xl:px-6">
+                                <div className="flex items-baseline justify-between gap-3 border-b border-background-50/10 pb-3">
+                                  <Link
+                                    href={g.href}
+                                    onClick={closeMenu}
+                                    className="text-[11px] font-semibold uppercase tracking-[0.22em] text-primary-400 transition-colors hover:text-background-50"
+                                  >
+                                    {g.label}
+                                  </Link>
+                                  <span className="text-[11px] tabular-nums text-background-200/50">{g.items.length}</span>
+                                </div>
+                                <ul className={`mt-3 ${gi === 0 ? 'grid grid-cols-2 gap-x-6' : ''}`}>
+                                  {g.items.map((child) => {
+                                    const current = isCurrent(child.href);
+                                    return (
+                                      <li key={child.href}>
+                                        <Link
+                                          href={child.href}
+                                          onClick={closeMenu}
+                                          aria-current={current ? 'page' : undefined}
+                                          className={`group/area flex items-center gap-2 rounded-md py-[5px] text-[14px] leading-snug transition-colors duration-200 ${
+                                            current ? 'text-primary-400' : 'text-background-200 hover:text-background-50'
+                                          }`}
+                                        >
+                                          <span
+                                            className={`h-px shrink-0 bg-primary-400 transition-all duration-300 ${
+                                              current ? 'w-3' : 'w-0 group-hover/area:w-3'
+                                            }`}
+                                            aria-hidden="true"
+                                          />
+                                          {child.label}
+                                        </Link>
+                                      </li>
+                                    );
+                                  })}
+                                </ul>
                                 <Link
                                   href={g.href}
                                   onClick={closeMenu}
-                                  className="block border-b border-background-50/15 pb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-primary-400 hover:text-background-50"
+                                  className="mt-4 inline-block text-[12px] text-background-200/60 underline-offset-4 transition-colors hover:text-background-50 hover:underline"
                                 >
-                                  {g.label}
+                                  {g.label.split(',')[0]} city guide &rarr;
                                 </Link>
-                                <ul className="mt-3 space-y-1">
-                                  {g.items.map((child) => (
-                                    <li key={child.href}>
-                                      <Link
-                                        href={child.href}
-                                        onClick={closeMenu}
-                                        aria-current={isCurrent(child.href) ? 'page' : undefined}
-                                        className={`block py-1 text-[13.5px] leading-snug transition-colors hover:text-background-50 ${
-                                          isCurrent(child.href) ? 'text-primary-400' : 'text-background-200'
-                                        }`}
-                                      >
-                                        {child.label}
-                                      </Link>
-                                    </li>
-                                  ))}
-                                </ul>
                               </div>
                             ))}
                           </div>
-                          <div className="mt-6 border-t border-background-50/10 pt-5">
+                          <div className="flex items-center justify-between gap-6 border-t border-background-50/[0.07] bg-background-50/[0.03] px-9 py-4">
+                            <p className="text-[13px] text-background-200/70">
+                              32 neighborhood guides across DC, Northern Virginia and Montgomery County.
+                            </p>
                             <Link
                               href="/neighborhoods"
                               onClick={closeMenu}
-                              className="text-[11px] font-semibold uppercase tracking-[0.2em] text-background-100 hover:text-background-50"
+                              className="shrink-0 rounded-full border border-background-50/20 px-5 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-background-50 transition-colors hover:border-primary-400 hover:text-primary-400"
                             >
                               All neighborhoods &rarr;
                             </Link>
