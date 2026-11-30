@@ -156,14 +156,6 @@ export const hub = {
       neighborhoods: [],
       names: ['Downtown Silver Spring'],
     },
-    {
-      id: 'fort-washington',
-      label: 'Fort Washington, MD',
-      image: `${ASSETS}/2026/04/fort-washington-500x360.png`,
-      intro: 'Residential streets near Fort Washington Park and the Potomac River.',
-      neighborhoods: [],
-      names: [],
-    },
   ] satisfies HubCity[],
   howTo: {
     title: 'How to Find the Best Neighborhoods in Washington DC for Your Plan',

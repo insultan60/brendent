@@ -65,7 +65,7 @@ export default function ValuationFactors() {
             {valuationAreas.map((area) => (
               <Link
                 key={area}
-                href="/explore-areas"
+                href="/neighborhoods"
                 className="whitespace-nowrap rounded-full border border-background-300 px-5 py-2.5 text-[13px] font-medium text-foreground-700 transition-colors duration-300 hover:border-foreground-950 hover:bg-foreground-950 hover:text-background-50"
               >
                 {area}

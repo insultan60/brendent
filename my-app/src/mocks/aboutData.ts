@@ -114,6 +114,6 @@ export const aboutServices: AboutService[] = [
     title: 'Explore',
     text: 'Explore the diverse communities across the DMV area and discover which neighborhood best fits your lifestyle, commute, and long-term goals.',
     image: 'https://assets.agentfire3.com/uploads/sites/2739/2026/03/Silver-Spring-MD-Area-Guide.jpg',
-    href: '/explore-areas',
+    href: '/neighborhoods',
   },
 ];

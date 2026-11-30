@@ -7,6 +7,14 @@ import { CtaButton, GhostButton } from '@/views/home-v2/components/shared';
 import { SectionTitle } from '@/views/neighborhoods/components/GuideParts';
 import type { CityHub } from '@/mocks/cityHubs';
 
+const CITIES = [
+  { slug: 'washington', label: 'Washington, DC' },
+  { slug: 'alexandria', label: 'Alexandria, VA' },
+  { slug: 'arlington', label: 'Arlington, VA' },
+  { slug: 'bethesda', label: 'Bethesda, MD' },
+  { slug: 'silver-spring', label: 'Silver Spring, MD' },
+];
+
 /** Renders "[text](/path)" as links inside plain copy. */
 function Rich({ text }: { text: string }) {
   const out: ReactNode[] = [];
@@ -191,6 +199,19 @@ export default function CityHubSection({ hub }: { hub: CityHub }) {
               <GhostButton href="/schedule" tone="light">Schedule a Call</GhostButton>
             </div>
           </Reveal>
+
+          <nav aria-label="Other city guides" className="mt-12">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-foreground-500">Other city guides</p>
+            <ul className="mt-4 flex flex-wrap gap-3">
+              {CITIES.filter((c) => c.slug !== hub.slug).map((c) => (
+                <li key={c.slug}>
+                  <Link href={`/${c.slug}`} className="inline-flex rounded-full border border-background-300 px-5 py-2.5 text-[14px] font-medium text-foreground-950 transition-colors hover:border-foreground-950">
+                    {c.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </section>
     </>

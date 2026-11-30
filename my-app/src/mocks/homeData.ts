@@ -31,9 +31,9 @@ export const navLinks: NavLink[] = [
   { label: 'Rentals', href: '/rentals' },
   {
     label: 'Explore Areas',
-    href: '/explore-areas',
+    href: '/neighborhoods',
     children: [
-      { label: 'All Areas', href: '/explore-areas' },
+      { label: 'All Areas', href: '/neighborhoods' },
       { label: 'Neighborhoods Guide', href: '/neighborhoods' },
       { label: 'Capitol Hill', href: '/washington/capitol-hill' },
       { label: 'Georgetown', href: '/washington/georgetown' },
@@ -162,7 +162,7 @@ export const serviceCards = [
     cta: 'Explore Opportunities',
     icon: 'map',
     image: 'https://assets.agentfire3.com/uploads/sites/2739/2026/03/Alexandria-VA-Area-Guide.jpeg',
-    href: '/explore-areas',
+    href: '/neighborhoods',
   },
 ];
 
@@ -324,14 +324,14 @@ export const neighborhoodTabs: NeighborhoodTab[] = [
     city: 'Washington DC',
     blurb: 'The District is Brandon’s primary market, from historic rowhouses to new waterfront condos.',
     items: [
-      { name: 'Capitol Hill', text: 'Brick rowhouses, Eastern Market and a short walk to the Capitol.', href: '/washington' },
-      { name: 'Navy Yard', text: 'Waterfront condos, Nationals Park and a Green Line Metro stop.', href: '/washington' },
-      { name: 'Dupont Circle', text: 'Historic rowhouses, cafes and Red Line Metro access.', href: '/washington' },
-      { name: 'Logan Circle', text: 'Victorian rowhouses around a park, with restaurants along 14th Street.', href: '/washington' },
+      { name: 'Capitol Hill', text: 'Brick rowhouses, Eastern Market and a short walk to the Capitol.', href: '/washington/capitol-hill' },
+      { name: 'Navy Yard', text: 'Waterfront condos, Nationals Park and a Green Line Metro stop.', href: '/washington/navy-yard' },
+      { name: 'Dupont Circle', text: 'Historic rowhouses, cafes and Red Line Metro access.', href: '/washington/dupont-circle' },
+      { name: 'Logan Circle', text: 'Victorian rowhouses around a park, with restaurants along 14th Street.', href: '/washington/logan-circle' },
       { name: 'Shaw', text: 'Walkable blocks, music venues and quick Metro access.', href: '/washington/shaw-u-street' },
-      { name: 'Columbia Heights', text: 'A mix of condos and rowhouses near the Green and Yellow Line Metro.', href: '/washington' },
-      { name: 'Georgetown', text: 'Historic townhouses, the waterfront and the C&O Canal.', href: '/washington' },
-      { name: 'Adams Morgan', text: 'Colorful rowhouses, global restaurants and a lively nightlife strip.', href: '/washington' },
+      { name: 'Columbia Heights', text: 'A mix of condos and rowhouses near the Green and Yellow Line Metro.', href: '/washington/columbia-heights' },
+      { name: 'Georgetown', text: 'Historic townhouses, the waterfront and the C&O Canal.', href: '/washington/georgetown' },
+      { name: 'Adams Morgan', text: 'Colorful rowhouses, global restaurants and a lively nightlife strip.', href: '/washington/adams-morgan' },
     ],
     viewAll: { label: 'View all Washington DC neighborhoods', href: '/washington' },
   },
@@ -340,10 +340,10 @@ export const neighborhoodTabs: NeighborhoodTab[] = [
     city: 'Alexandria, VA',
     blurb: 'Old Town charm, Del Ray’s small-town feel and newer neighborhoods with Metro access.',
     items: [
-      { name: 'Old Town Alexandria', text: 'Brick sidewalks, the waterfront and King Street shops.', href: '/alexandria' },
-      { name: 'Del Ray', text: 'A small-town feel along Mount Vernon Avenue.', href: '/alexandria' },
-      { name: 'Carlyle', text: 'Condos and townhomes with easy access to Old Town.', href: '/alexandria' },
-      { name: 'Potomac Yard', text: 'Newer townhomes and condos beside the Potomac Yard Metro station.', href: '/alexandria' },
+      { name: 'Old Town Alexandria', text: 'Brick sidewalks, the waterfront and King Street shops.', href: '/alexandria/old-town-alexandria' },
+      { name: 'Del Ray', text: 'A small-town feel along Mount Vernon Avenue.', href: '/alexandria/del-ray' },
+      { name: 'Carlyle', text: 'Condos and townhomes with easy access to Old Town.', href: '/alexandria#carlyle' },
+      { name: 'Potomac Yard', text: 'Newer townhomes and condos beside the Potomac Yard Metro station.', href: '/alexandria/potomac-yard' },
     ],
     viewAll: { label: 'View all Alexandria neighborhoods', href: '/alexandria' },
   },
@@ -352,10 +352,10 @@ export const neighborhoodTabs: NeighborhoodTab[] = [
     city: 'Arlington, VA',
     blurb: 'Walkable Metro corridors, close to the Pentagon and Reagan National Airport.',
     items: [
-      { name: 'Clarendon', text: 'A walkable Orange Line neighborhood with restaurants and shops.', href: '/arlington' },
-      { name: 'Ballston', text: 'Condos, offices and a Metro stop in the middle of it all.', href: '/arlington' },
-      { name: 'Rosslyn', text: 'High-rise condos with views of the Potomac and the DC skyline.', href: '/arlington' },
-      { name: 'Crystal City', text: 'Condos and townhomes in National Landing, near Reagan National Airport.', href: '/arlington' },
+      { name: 'Clarendon', text: 'A walkable Orange Line neighborhood with restaurants and shops.', href: '/arlington/clarendon' },
+      { name: 'Ballston', text: 'Condos, offices and a Metro stop in the middle of it all.', href: '/arlington/ballston' },
+      { name: 'Rosslyn', text: 'High-rise condos with views of the Potomac and the DC skyline.', href: '/arlington/rosslyn' },
+      { name: 'Crystal City', text: 'Condos and townhomes in National Landing, near Reagan National Airport.', href: '/arlington/national-landing' },
     ],
     viewAll: { label: 'View all Arlington neighborhoods', href: '/arlington' },
   },
@@ -365,7 +365,7 @@ export const neighborhoodTabs: NeighborhoodTab[] = [
     blurb: 'Red Line access, a busy downtown and quiet residential streets nearby.',
     items: [
       { name: 'Bethesda Row', text: 'Shops, restaurants and the Capital Crescent Trail.', href: '/bethesda' },
-      { name: 'Downtown Bethesda', text: 'Red Line Metro, offices and high-rise condos.', href: '/bethesda' },
+      { name: 'Downtown Bethesda', text: 'Red Line Metro, offices and high-rise condos.', href: '/bethesda/downtown-bethesda' },
       { name: 'Chevy Chase, MD', text: 'Tree-lined streets and larger single-family homes.', href: '/bethesda' },
     ],
     viewAll: { label: 'View all Bethesda neighborhoods', href: '/bethesda' },
@@ -375,21 +375,11 @@ export const neighborhoodTabs: NeighborhoodTab[] = [
     city: 'Silver Spring, MD',
     blurb: 'Metro access and a range of price points just north of DC.',
     items: [
-      { name: 'Downtown Silver Spring', text: 'Red Line Metro, the AFI Silver Theatre and plenty of restaurants.', href: '/silver-spring' },
+      { name: 'Downtown Silver Spring', text: 'Red Line Metro, the AFI Silver Theatre and plenty of restaurants.', href: '/silver-spring/downtown-silver-spring' },
       { name: 'Takoma Park', text: 'Leafy streets, older homes and a close-knit community.', href: '/silver-spring' },
       { name: 'Woodside', text: 'Residential streets with quick access to downtown Silver Spring.', href: '/silver-spring' },
     ],
     viewAll: { label: 'View all Silver Spring neighborhoods', href: '/silver-spring' },
-  },
-  {
-    id: 'fort-washington',
-    city: 'Fort Washington and Oxon Hill, MD',
-    blurb: 'Quieter streets, river access and a short drive to National Harbor.',
-    items: [
-      { name: 'Fort Washington', text: 'Quiet residential streets near Fort Washington Park and the Potomac River.', href: '/explore-areas' },
-      { name: 'Oxon Hill', text: 'Close to National Harbor and the Capital Beltway.', href: '/explore-areas' },
-    ],
-    viewAll: { label: 'View all Fort Washington and Oxon Hill neighborhoods', href: '/explore-areas' },
   },
 ];
 
@@ -561,7 +551,7 @@ export const footerColumns = [
   {
     title: 'Explore',
     links: [
-      { label: 'Explore Areas', href: '/explore-areas' },
+      { label: 'Explore Areas', href: '/neighborhoods' },
       { label: 'Neighborhoods', href: '/neighborhoods' },
       { label: 'Communities We Serve', href: '#communities' },
       { label: 'Resources & Partners', href: '/resources' },
@@ -599,7 +589,7 @@ export const menuGroups = [
       { label: 'Buyers', href: '/buyers' },
       { label: 'Exclusive Listings', href: '/exclusive-listings' },
       { label: 'Properties', href: '/properties' },
-      { label: 'Explore Areas', href: '/explore-areas' },
+      { label: 'Explore Areas', href: '/neighborhoods' },
       { label: 'Neighborhoods', href: '/neighborhoods' },
       { label: 'VIP Home Search', href: '/vip-home-search' },
       { label: 'Rentals', href: '/rentals' },

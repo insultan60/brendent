@@ -7,6 +7,14 @@ import { neighborhoodTabs } from '@/mocks/homeData';
 import { CtaButton, Eyebrow, GhostButton } from '@/views/home-v2/components/shared';
 
 /** City tabs, Washington DC open first, each listing its neighborhoods. */
+const CITY_GUIDES = [
+  { label: 'Washington, DC', href: '/washington' },
+  { label: 'Alexandria, VA', href: '/alexandria' },
+  { label: 'Arlington, VA', href: '/arlington' },
+  { label: 'Bethesda, MD', href: '/bethesda' },
+  { label: 'Silver Spring, MD', href: '/silver-spring' },
+];
+
 export default function NeighborhoodsV2({ index }: { index: string }) {
   const [activeId, setActiveId] = useState(neighborhoodTabs[0].id);
   const active = neighborhoodTabs.find((tab) => tab.id === activeId) ?? neighborhoodTabs[0];
@@ -81,9 +89,18 @@ export default function NeighborhoodsV2({ index }: { index: string }) {
           </a>
         </div>
 
+        <nav aria-label="City guides" className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px]">
+          <span className="font-semibold text-foreground-900">City guides:</span>
+          {CITY_GUIDES.map((c) => (
+            <a key={c.href} href={c.href} className="text-foreground-700 underline underline-offset-4 hover:text-foreground-950">
+              {c.label}
+            </a>
+          ))}
+        </nav>
+
         <div className="mt-14 flex flex-col gap-3 border-t border-background-300 pt-10 sm:flex-row sm:items-center">
           <CtaButton href="/properties">Browse homes for sale in the DC metro area</CtaButton>
-          <GhostButton href="/explore-areas">View all neighborhoods</GhostButton>
+          <GhostButton href="/neighborhoods">View all neighborhoods</GhostButton>
         </div>
       </div>
     </section>
