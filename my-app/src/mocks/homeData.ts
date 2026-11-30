@@ -33,7 +33,6 @@ export const navLinks: NavLink[] = [
     label: 'Explore Areas',
     href: '/neighborhoods',
     children: [
-      { label: 'All Areas', href: '/neighborhoods' },
       { label: 'Neighborhoods Guide', href: '/neighborhoods' },
       { label: 'Capitol Hill', href: '/washington/capitol-hill' },
       { label: 'Georgetown', href: '/washington/georgetown' },
