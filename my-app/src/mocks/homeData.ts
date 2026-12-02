@@ -255,7 +255,7 @@ export const buySection: GuideSection = {
     'Buying your first home? Brandon explains each step in plain language, from pre-approval to closing day. He also points you to local assistance programs worth asking your lender about.',
   ],
   cta: { label: 'Start Your Home Search', href: '/buyers' },
-  link: { label: 'Browse homes for sale in Washington DC', href: '/properties' },
+  link: { label: 'Browse homes for sale in Washington DC', href: '/vip-home-search' },
   image: 'https://assets.agentfire3.com/uploads/sites/2739/2026/04/IMG-1568.jpg',
   imageAlt: 'Brandon Wilson helping buyers find homes for sale in Washington DC',
 };

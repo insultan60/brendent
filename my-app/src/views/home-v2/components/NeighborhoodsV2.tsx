@@ -99,7 +99,7 @@ export default function NeighborhoodsV2({ index }: { index: string }) {
         </nav>
 
         <div className="mt-14 flex flex-col gap-3 border-t border-background-300 pt-10 sm:flex-row sm:items-center">
-          <CtaButton href="/properties">Browse homes for sale in the DC metro area</CtaButton>
+          <CtaButton href="/vip-home-search">Browse homes for sale in the DC metro area</CtaButton>
           <GhostButton href="/neighborhoods">View all neighborhoods</GhostButton>
         </div>
       </div>
