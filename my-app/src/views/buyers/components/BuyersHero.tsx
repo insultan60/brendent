@@ -1,6 +1,7 @@
 import { ArrowDown } from 'lucide-react';
 import { buyersHero } from '@/mocks/buyersData';
-import { Eyebrow } from '@/views/home-v2/components/shared';
+import { CtaButton, Eyebrow, GhostButton } from '@/views/home-v2/components/shared';
+import { buyersHeroCopy } from '@/mocks/buyersGuide';
 import BuyersSearchBar from '@/views/buyers/components/BuyersSearchBar';
 
 export default function BuyersHero() {
@@ -11,8 +12,8 @@ export default function BuyersHero() {
               fetchPriority="high"
               decoding="async"
         src={buyersHero.image}
-        alt="A contemporary home in the DMV region represented by BW Metro Properties"
-        title="Homes for buyers across the DMV"
+        alt="A contemporary home for buyers in Washington DC, represented by BW Metro Properties"
+        title="Buying a home in Washington DC"
         className="v2-kenburns absolute inset-0 h-full w-full object-cover object-top"
       />
       <div className="v2-scrim absolute inset-0" aria-hidden="true" />
@@ -27,13 +28,26 @@ export default function BuyersHero() {
       <div className="relative mx-auto flex min-h-[92svh] max-w-[1500px] flex-col justify-end gap-12 px-5 pb-16 pt-36 md:px-10 md:pb-20 md:pt-44">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
           <div className="v2-rise max-w-3xl">
-            <Eyebrow tone="light">{buyersHero.eyebrow}</Eyebrow>
-            <h1 className="text-scrim mt-7 font-heading text-[42px] font-normal leading-[0.98] tracking-[-0.03em] text-background-50 md:text-[68px] lg:text-[86px]">
-              Find the Right Home in the <em className="italic">DMV</em>
+            <Eyebrow tone="light">{buyersHeroCopy.eyebrow}</Eyebrow>
+            <h1 className="text-scrim mt-7 font-heading text-[38px] font-normal leading-[1.02] tracking-[-0.03em] text-background-50 md:text-[58px] lg:text-[70px]">
+              Buying a Home in <em className="italic">Washington DC</em>: First-Time and VA Loan Buyers
             </h1>
             <p className="mt-7 max-w-2xl text-[15px] leading-relaxed text-background-100 [text-shadow:0_1px_16px_rgba(0,0,0,0.45)] md:text-[16.5px]">
-              {buyersHero.text}
+              {buyersHeroCopy.sub}
             </p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              {buyersHeroCopy.actions.map((a) =>
+                a.ghost ? (
+                  <GhostButton key={a.label} href={a.href} tone="light">
+                    {a.label}
+                  </GhostButton>
+                ) : (
+                  <CtaButton key={a.label} href={a.href}>
+                    {a.label}
+                  </CtaButton>
+                ),
+              )}
+            </div>
           </div>
 
           <div className="hidden shrink-0 items-center gap-4 lg:flex">

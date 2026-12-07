@@ -10,7 +10,7 @@ import { CtaButton, Eyebrow } from '@/views/home-v2/components/shared';
 
 /* Brandon's IDX listings: homes on the market now, or his most recent sales
    when nothing is listed. */
-export default function HandpickedListings() {
+export default function HandpickedListings({ index = '07' }: { index?: string }) {
   const railRef = useRef<HTMLDivElement | null>(null);
   const { listings } = useListings();
   const { current, past } = splitListings(listings);
@@ -28,7 +28,7 @@ export default function HandpickedListings() {
       <div className="mx-auto max-w-[1280px]">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <Reveal className="max-w-2xl">
-            <Eyebrow index="07">{selling ? 'New to the Market' : 'Recent Results'}</Eyebrow>
+            <Eyebrow index={index}>{selling ? 'New to the Market' : 'Recent Results'}</Eyebrow>
             <h2 className="mt-6 font-heading text-[34px] font-normal leading-[1.04] tracking-[-0.02em] text-foreground-950 md:text-[52px]">
               {selling ? 'Handpicked' : 'Recently'} <em className="italic">{selling ? 'Listings' : 'Sold'}</em>
             </h2>

@@ -6,7 +6,7 @@ import Reveal from '@/components/base/Reveal';
 import { sellerReviews, sellerReviewsImage } from '@/mocks/sellersData';
 import { CtaButton, Eyebrow } from '@/views/home-v2/components/shared';
 
-export default function SellerReviews() {
+export default function SellerReviews({ index: sectionIndex = '07' }: { index?: string }) {
   const [index, setIndex] = useState(0);
   const review = sellerReviews[index];
 
@@ -32,7 +32,7 @@ export default function SellerReviews() {
           </Reveal>
 
           <Reveal delay={120} className="flex flex-col justify-center">
-            <Eyebrow tone="light" index="07">
+            <Eyebrow tone="light" index={sectionIndex}>
               In the Words of our Clients
             </Eyebrow>
             <h2 className="mt-6 font-heading text-[34px] font-normal leading-[1.04] tracking-[-0.02em] text-background-50 md:text-[52px]">

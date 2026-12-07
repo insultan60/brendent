@@ -3,16 +3,22 @@
 import { useReveal } from '@/hooks/useReveal';
 import NavbarV2 from '@/views/home-v2/components/NavbarV2';
 import FooterV2 from '@/views/home-v2/components/FooterV2';
-import CtaV2 from '@/views/home-v2/components/CtaV2';
 import ConsultSection from '@/components/feature/ConsultSection';
+import { FaqBlock, FinalCta, SplitBlock, StepsBlock } from '@/components/feature/GuideBlocks';
 import SellersHero from '@/views/sellers/components/SellersHero';
 import SellContactButton from '@/views/sellers/components/SellContactButton';
-import SellPlanSection from '@/views/sellers/components/SellPlanSection';
 import SellerStats from '@/views/sellers/components/SellerStats';
-import SellerPillars from '@/views/sellers/components/SellerPillars';
-import SellerAdvantage from '@/views/sellers/components/SellerAdvantage';
-import HomeValueBand from '@/views/sellers/components/HomeValueBand';
 import SellerReviews from '@/views/sellers/components/SellerReviews';
+import {
+  sellersArlington,
+  sellersFaqs,
+  sellersFinal,
+  sellersIntro,
+  sellersMarketing,
+  sellersPricing,
+  sellersProcess,
+  sellersStaging,
+} from '@/mocks/sellersGuide';
 
 export default function Sellers() {
   useReveal();
@@ -22,14 +28,22 @@ export default function Sellers() {
       <NavbarV2 linkBase="/" homeHref="/" />
       <main>
         <SellersHero />
-        <SellPlanSection />
-        <SellerStats />
-        <SellerPillars />
-        <SellerAdvantage />
-        <HomeValueBand />
-        <SellerReviews />
-        <ConsultSection variant="seller" sectionIndex="08" />
-        <CtaV2 sectionIndex="09" />
+        <SplitBlock {...sellersIntro} />
+        <SplitBlock {...sellersPricing} />
+        <SellerStats index="03" />
+        <SplitBlock {...sellersMarketing} />
+        <SplitBlock {...sellersStaging} />
+        <StepsBlock {...sellersProcess} />
+        <SplitBlock {...sellersArlington} />
+        <SellerReviews index="08" />
+        <FaqBlock
+          index="09"
+          eyebrow="Seller Questions"
+          title="Selling Your Home in Washington DC: Frequently Asked Questions"
+          items={sellersFaqs}
+        />
+        <ConsultSection variant="seller" sectionIndex="10" />
+        <FinalCta {...sellersFinal} />
       </main>
       <FooterV2 linkBase="/" />
       <SellContactButton />

@@ -1,6 +1,7 @@
 import { ArrowDown } from 'lucide-react';
 import { sellHero } from '@/mocks/sellersData';
-import { Eyebrow } from '@/views/home-v2/components/shared';
+import { Eyebrow, GhostButton } from '@/views/home-v2/components/shared';
+import { sellersHeroCopy } from '@/mocks/sellersGuide';
 import SellLeadForm from '@/views/sellers/components/SellLeadForm';
 
 export default function SellersHero() {
@@ -29,17 +30,22 @@ export default function SellersHero() {
 
       <div className="relative mx-auto flex w-full max-w-[1500px] flex-1 flex-col justify-center gap-14 px-5 pb-12 pt-32 md:px-10 md:pb-16 md:pt-40">
         <div className="v2-rise max-w-3xl">
-          <Eyebrow tone="light">{sellHero.eyebrow}</Eyebrow>
-          <h1 className="text-scrim mt-7 font-heading text-[38px] font-normal leading-[0.98] tracking-[-0.03em] text-background-50 md:text-[62px] lg:text-[78px]">
-            {sellHero.title}
+          <Eyebrow tone="light">{sellersHeroCopy.eyebrow}</Eyebrow>
+          <h1 className="text-scrim mt-7 font-heading text-[36px] font-normal leading-[1.02] tracking-[-0.03em] text-background-50 md:text-[56px] lg:text-[68px]">
+            {sellersHeroCopy.title}
           </h1>
           <p className="text-scrim-sm mt-7 max-w-2xl text-[15px] leading-relaxed text-background-100 md:text-[17px]">
-            {sellHero.text}
+            {sellersHeroCopy.sub}
           </p>
         </div>
 
         <div className="v2-rise" style={{ animationDelay: '180ms' }}>
           <SellLeadForm />
+          <div className="mt-5">
+            <GhostButton href={sellersHeroCopy.consult.href} tone="light">
+              {sellersHeroCopy.consult.label}
+            </GhostButton>
+          </div>
         </div>
 
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">

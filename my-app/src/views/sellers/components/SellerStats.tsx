@@ -3,12 +3,12 @@ import { sellerStats } from '@/mocks/sellersData';
 import { Eyebrow } from '@/views/home-v2/components/shared';
 import CountUp from '@/views/buyers/components/CountUp';
 
-export default function SellerStats() {
+export default function SellerStats({ index = '03' }: { index?: string }) {
   return (
     <section className="bg-foreground-950 px-5 py-24 md:px-10 md:py-32">
       <div className="mx-auto max-w-[1280px]">
         <Reveal className="max-w-2xl">
-          <Eyebrow tone="light" index="03">
+          <Eyebrow tone="light" index={index}>
             Our Stats
           </Eyebrow>
           <h2 className="mt-6 font-heading text-[34px] font-normal leading-[1.04] tracking-[-0.02em] text-background-50 md:text-[52px]">
