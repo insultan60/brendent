@@ -10,8 +10,8 @@ export default function RentalsHero() {
               fetchPriority="high"
               decoding="async"
         src={rentalsHero.image}
-        alt="A modern DMV condo tower glowing at dusk — condos and rentals with BW Metro Properties"
-        title="Condo and Rental Hub — BW Metro Properties"
+        alt="A Washington DC condo tower at dusk, with condos, townhomes and houses for rent"
+        title="Rentals in Washington DC and Arlington — BW Metro Properties"
         className="v2-kenburns absolute inset-0 h-full w-full object-cover object-top"
       />
       <div className="v2-scrim absolute inset-0" aria-hidden="true" />
@@ -19,7 +19,7 @@ export default function RentalsHero() {
 
       <div className="pointer-events-none absolute right-7 top-1/2 hidden -translate-y-1/2 xl:block">
         <span className="v2-vertical text-[10px] font-semibold uppercase tracking-[0.42em] text-background-200/60">
-          Rentals — DC · MD · VA
+          Rentals — DC · VA
         </span>
       </div>
 
@@ -27,7 +27,7 @@ export default function RentalsHero() {
         <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
           <div className="v2-rise max-w-3xl">
             <Eyebrow tone="light">{rentalsHero.eyebrow}</Eyebrow>
-            <h1 className="text-scrim mt-7 font-heading text-[46px] font-normal leading-[0.98] tracking-[-0.03em] text-background-50 md:text-[78px] lg:text-[96px]">
+            <h1 className="text-scrim mt-7 font-heading text-[36px] font-normal leading-[1.02] tracking-[-0.03em] text-background-50 md:text-[56px] lg:text-[68px]">
               {rentalsHero.titleLead}{' '}
               <em className="italic text-background-100">{rentalsHero.titleAccent}</em>
             </h1>
@@ -42,7 +42,7 @@ export default function RentalsHero() {
             </div>
             <span className="mt-9 flex items-center gap-2.5 text-[12px] font-semibold uppercase tracking-[0.2em] text-background-200/80">
               <Building2 className="h-4 w-4" aria-hidden="true" />
-              Low-Maintenance Living Across the DMV
+              Condos · Townhomes · Houses
             </span>
           </div>
 

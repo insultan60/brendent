@@ -12,7 +12,7 @@ import { CtaButton, Eyebrow, GhostButton } from '@/views/home-v2/components/shar
 
 /* Brandon's rentals from IDX: what he has for rent now, or the homes he has
    most recently leased when nothing is available. */
-export default function RentalListings() {
+export default function RentalListings({ index = '02' }: { index?: string }) {
   const railRef = useRef<HTMLDivElement | null>(null);
   const { listings } = useListings();
   const { current, past } = splitListings(listings.filter((l) => isRental(l.status)));
@@ -30,7 +30,7 @@ export default function RentalListings() {
       <div className="mx-auto max-w-[1280px]">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <Reveal className="max-w-2xl">
-            <Eyebrow tone="light" index="02">
+            <Eyebrow tone="light" index={index}>
               {available ? rentalListingsLead.eyebrow : 'Recently Leased'}
             </Eyebrow>
             <h2 className="mt-6 font-heading text-[34px] font-normal leading-[1.04] tracking-[-0.02em] text-background-50 md:text-[52px]">

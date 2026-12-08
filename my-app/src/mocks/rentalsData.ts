@@ -1,14 +1,16 @@
+import { brand } from '@/mocks/homeData';
+
 // Content for the Rentals page — mirrors the real BW Metro Properties
 // "Condo and Rental Hub" experience section for section, adapted to our own
 // design system.
 
 export const rentalsHero = {
-  eyebrow: 'Find Your DMV Condo',
-  titleLead: 'Condo and',
-  titleAccent: 'Rental Hub',
-  text: 'Capture leads from condo buyers, renters, sellers, and investor/landlords interested in condos and rental properties throughout Washington, DC, Maryland, and Northern Virginia. This is a dedicated Condo and Rental Hub focused on low-maintenance living opportunities.',
-  primaryCta: { label: 'Get My Condo List', href: '#condo-list' },
-  secondaryCta: { label: 'Ask about rentals', href: '#rentals-form' },
+  eyebrow: 'Rentals in DC & Northern Virginia',
+  titleLead: 'Condos, Townhomes and Houses for Rent in',
+  titleAccent: 'Washington DC and Arlington',
+  text: 'I help you find the right rental, apply with confidence and move in without the stress.',
+  primaryCta: { label: 'Get My Custom Rental List', href: '#rentals-form' },
+  secondaryCta: { label: 'Schedule a Consultation', href: brand.bookingUrl },
   image:
     'https://readdy.ai/api/search-image?query=Modern%20glass%20condo%20tower%20with%20warm%20lit%20windows%20at%20dusk%20rising%20above%20a%20calm%20city%20street%2C%20moody%20twilight%20sky%2C%20cinematic%20architectural%20photography%2C%20deep%20blue%20hour%20tones%20with%20warm%20amber%20interior%20glow%2C%20elegant%20and%20serene&width=1600&height=900&seq=rentals-hero-dmv-2026&orientation=landscape',
 };
@@ -219,10 +221,10 @@ export const whyBrandon = {
 };
 
 export const rentalsFormSection = {
-  eyebrow: 'Ask about our rentals',
-  titleLead: 'You’re',
+  eyebrow: 'Custom Rental List',
+  titleLead: 'Tell Me What You’re',
   titleAccent: 'Looking For',
-  text: 'Share a few details and we’ll send you a custom list of condos or rentals that fit your budget, timeline, and lifestyle.',
+  text: 'Share your budget, bedrooms, pets, parking, commute and move-in date, and I’ll send you a short list of rentals that fit.',
 };
 
 export const rentalsForm = {

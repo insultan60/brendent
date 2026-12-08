@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
+import { rentalsMeta } from '@/mocks/rentalsGuide';
 export { default } from '@/views/rentals/page';
 
 export const metadata: Metadata = {
-  title: 'DMV Rentals & Condos | Find Your Next Rental',
-  description:
-    'Find condos and rentals across Washington DC, Maryland and Northern Virginia with help from Brandon Wilson of BW Metro Properties.',
+  title: { absolute: rentalsMeta.title },
+  description: rentalsMeta.description,
   alternates: { canonical: '/rentals' },
-  openGraph: { type: 'website', siteName: 'BW Metro Properties', url: '/rentals', title: 'DMV Rentals & Condos | Find Your Next Rental', description: 'Find condos and rentals across Washington DC, Maryland and Northern Virginia with help from Brandon Wilson of BW Metro Properties.' },
+  openGraph: { type: 'website', siteName: 'BW Metro Properties', url: '/rentals', title: rentalsMeta.title, description: rentalsMeta.description },
 };
