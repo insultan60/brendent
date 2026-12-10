@@ -10,7 +10,6 @@ import AreaListings from '@/views/washington/components/AreaListings';
 import MarketReport from '@/views/washington/components/MarketReport';
 import AroundTheArea from '@/views/washington/components/AroundTheArea';
 import {
-  rentalListingsLead,
 } from '@/mocks/washingtonData';
 import CityHubSection from '@/views/city-hub/CityHubSection';
 import { washingtonHub } from '@/mocks/cityHubs';
@@ -30,15 +29,15 @@ export default function Washington() {
         <CityHubSection hub={washingtonHub} />
         <AreaQuickNav />
         <AreaListings
-          id="rentals"
+          id="listings"
           index="02"
-          eyebrow={rentalListingsLead.eyebrow}
-          titleLead={rentalListingsLead.titleLead}
-          titleAccent={rentalListingsLead.titleAccent}
-          text={rentalListingsLead.text}
+          eyebrow="Brandon's Listings"
+          titleLead="Active and Sold"
+          titleAccent="Listings"
+          text="Homes Brandon has listed and sold in Washington, DC."
           match={inArea}
-          viewAllHref={rentalListingsLead.viewAllHref}
-          variant="rent"
+          viewAllHref="/properties"
+          variant="all"
           tone="dark"
         />
         <MarketReport />

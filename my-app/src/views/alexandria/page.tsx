@@ -15,7 +15,6 @@ import {
   aroundCategories,
   aroundCopy,
   marketReport,
-  rentalListingsLead,
 } from '@/mocks/alexandriaData';
 import CityHubSection from '@/views/city-hub/CityHubSection';
 import { alexandriaHub } from '@/mocks/cityHubs';
@@ -35,15 +34,15 @@ export default function Alexandria() {
         <CityHubSection hub={alexandriaHub} />
         <AreaQuickNav areas={areaOptions} defaultLabel="Alexandria" />
         <AreaListings
-          id="rentals"
+          id="listings"
           index="02"
-          eyebrow={rentalListingsLead.eyebrow}
-          titleLead={rentalListingsLead.titleLead}
-          titleAccent={rentalListingsLead.titleAccent}
-          text={rentalListingsLead.text}
+          eyebrow="Brandon's Listings"
+          titleLead="Active and Sold"
+          titleAccent="Listings"
+          text="Homes Brandon has listed and sold in Alexandria, VA."
           match={inArea}
-          viewAllHref={rentalListingsLead.viewAllHref}
-          variant="rent"
+          viewAllHref="/properties"
+          variant="all"
           tone="dark"
           areaName="Alexandria, VA"
         />

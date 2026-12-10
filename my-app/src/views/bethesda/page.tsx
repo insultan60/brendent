@@ -14,7 +14,6 @@ import {
   aroundCategories,
   aroundCopy,
   marketReport,
-  rentalListingsLead,
 } from '@/mocks/bethesdaData';
 import CityHubSection from '@/views/city-hub/CityHubSection';
 import { bethesdaHub } from '@/mocks/cityHubs';
@@ -34,15 +33,15 @@ export default function Bethesda() {
         <CityHubSection hub={bethesdaHub} />
         <AreaQuickNav areas={areaOptions} defaultLabel="Bethesda" />
         <AreaListings
-          id="rentals"
+          id="listings"
           index="02"
-          eyebrow={rentalListingsLead.eyebrow}
-          titleLead={rentalListingsLead.titleLead}
-          titleAccent={rentalListingsLead.titleAccent}
-          text={rentalListingsLead.text}
+          eyebrow="Brandon's Listings"
+          titleLead="Active and Sold"
+          titleAccent="Listings"
+          text="Homes Brandon has listed and sold in Bethesda, MD."
           match={inArea}
-          viewAllHref={rentalListingsLead.viewAllHref}
-          variant="rent"
+          viewAllHref="/properties"
+          variant="all"
           tone="dark"
           areaName="Bethesda, MD"
         />

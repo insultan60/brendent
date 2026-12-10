@@ -19,7 +19,8 @@ interface AreaListingsProps {
   /** Which of Brandon's IDX listings belong to this area. */
   match: (listing: Listing) => boolean;
   viewAllHref: string;
-  variant: 'sale' | 'rent';
+  /** 'all' = every one of Brandon's listings in the area, active first, then sold/leased. */
+  variant: 'sale' | 'rent' | 'all';
   tone?: 'light' | 'dark';
   areaName?: string;
 }
@@ -54,7 +55,10 @@ export default function AreaListings({
 
   const { listings } = useListings();
   const { current, past } = useMemo(
-    () => splitListings(listings.filter((l) => match(l) && isRental(l.status) === (variant === 'rent'))),
+    () =>
+      splitListings(
+        listings.filter((l) => match(l) && (variant === 'all' || isRental(l.status) === (variant === 'rent'))),
+      ),
     [listings, match, variant],
   );
 
@@ -63,7 +67,8 @@ export default function AreaListings({
     if (sort === 'Highest Price') return [...list].sort((a, b) => b.price - a.price);
     return list;
   };
-  const kind = variant === 'rent' ? 'rentals' : 'homes for sale';
+  const kind = variant === 'rent' ? 'rentals' : variant === 'all' ? 'listings' : 'homes for sale';
+  const shown = variant === 'all' ? [...current, ...past] : current;
 
   const card = dark
     ? 'border-background-50/10 bg-background-50/[0.05] hover:border-background-50/30'
@@ -225,18 +230,18 @@ export default function AreaListings({
           </Reveal>
         </div>
 
-        {current.length > 0 ? (
-          renderGrid(sortList(current), 'mt-16')
+        {shown.length > 0 ? (
+          renderGrid(variant === 'all' ? shown : sortList(current), 'mt-16')
         ) : (
           <FullMlsNotice
             className="mt-16"
             tone={tone}
             title={`No ${kind} from Brandon in ${areaName} right now`}
-            text={`Search every ${variant === 'rent' ? 'rental' : 'home for sale'} in ${areaName} on the full MLS, updated as new listings hit the market.`}
+            text={`Search every ${variant === 'rent' ? 'rental' : variant === 'all' ? 'home' : 'home for sale'} in ${areaName} on the full MLS, updated as new listings hit the market.`}
           />
         )}
 
-        {current.length === 0 && past.length > 0 ? (
+        {variant !== 'all' && current.length === 0 && past.length > 0 ? (
           <>
             <p className={`mt-14 text-[11px] font-semibold uppercase tracking-[0.24em] ${metaColor}`}>
               Recently {variant === 'rent' ? 'leased' : 'sold'} by Brandon in {areaName}

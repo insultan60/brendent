@@ -14,7 +14,6 @@ import {
   aroundCategories,
   aroundCopy,
   marketReport,
-  rentalListingsLead,
 } from '@/mocks/silverSpringData';
 import CityHubSection from '@/views/city-hub/CityHubSection';
 import { silverSpringHub } from '@/mocks/cityHubs';
@@ -34,15 +33,15 @@ export default function SilverSpring() {
         <CityHubSection hub={silverSpringHub} />
         <AreaQuickNav areas={areaOptions} defaultLabel="Silver Spring" />
         <AreaListings
-          id="rentals"
+          id="listings"
           index="02"
-          eyebrow={rentalListingsLead.eyebrow}
-          titleLead={rentalListingsLead.titleLead}
-          titleAccent={rentalListingsLead.titleAccent}
-          text={rentalListingsLead.text}
+          eyebrow="Brandon's Listings"
+          titleLead="Active and Sold"
+          titleAccent="Listings"
+          text="Homes Brandon has listed and sold in Silver Spring, MD."
           match={inArea}
-          viewAllHref={rentalListingsLead.viewAllHref}
-          variant="rent"
+          viewAllHref="/properties"
+          variant="all"
           tone="dark"
           areaName="Silver Spring, MD"
         />

@@ -14,7 +14,6 @@ import {
   aroundCategories,
   aroundCopy,
   marketReport,
-  rentalListingsLead,
 } from '@/mocks/arlingtonData';
 import CityHubSection from '@/views/city-hub/CityHubSection';
 import { arlingtonHub } from '@/mocks/cityHubs';
@@ -34,15 +33,15 @@ export default function Arlington() {
         <CityHubSection hub={arlingtonHub} />
         <AreaQuickNav areas={areaOptions} defaultLabel="Arlington" />
         <AreaListings
-          id="rentals"
+          id="listings"
           index="02"
-          eyebrow={rentalListingsLead.eyebrow}
-          titleLead={rentalListingsLead.titleLead}
-          titleAccent={rentalListingsLead.titleAccent}
-          text={rentalListingsLead.text}
+          eyebrow="Brandon's Listings"
+          titleLead="Active and Sold"
+          titleAccent="Listings"
+          text="Homes Brandon has listed and sold in Arlington, VA."
           match={inArea}
-          viewAllHref={rentalListingsLead.viewAllHref}
-          variant="rent"
+          viewAllHref="/properties"
+          variant="all"
           tone="dark"
           areaName="Arlington, VA"
         />

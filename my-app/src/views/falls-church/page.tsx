@@ -14,7 +14,6 @@ import {
   aroundCategories,
   aroundCopy,
   marketReport,
-  rentalListingsLead,
 } from '@/mocks/fallsChurchData';
 import type { Listing } from '@/views/properties/types';
 
@@ -31,15 +30,15 @@ export default function FallsChurch() {
         <FallsChurchHero />
         <AreaQuickNav areas={areaOptions} defaultLabel="Falls Church" />
         <AreaListings
-          id="rentals"
+          id="listings"
           index="02"
-          eyebrow={rentalListingsLead.eyebrow}
-          titleLead={rentalListingsLead.titleLead}
-          titleAccent={rentalListingsLead.titleAccent}
-          text={rentalListingsLead.text}
+          eyebrow="Brandon's Listings"
+          titleLead="Active and Sold"
+          titleAccent="Listings"
+          text="Homes Brandon has listed and sold in Falls Church, VA."
           match={inArea}
-          viewAllHref={rentalListingsLead.viewAllHref}
-          variant="rent"
+          viewAllHref="/properties"
+          variant="all"
           tone="dark"
           areaName="Falls Church, VA"
         />
