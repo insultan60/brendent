@@ -51,7 +51,7 @@ export default function AroundTheArea({ categories = aroundCategories, copy = ar
     <section id="the-area" className="bg-background-50 px-5 py-24 md:px-10 md:py-32">
       <div className="mx-auto max-w-[1280px]">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <Eyebrow index="05" className="justify-center">
+          <Eyebrow index="04" className="justify-center">
             {copy.eyebrow}
           </Eyebrow>
           <h2 className="mt-6 font-heading text-[34px] font-normal leading-[1.04] tracking-[-0.02em] text-foreground-950 md:text-[52px]">

@@ -9,21 +9,13 @@ import CarlyleSection from '@/views/alexandria/components/CarlyleSection';
 import AreaQuickNav from '@/views/washington/components/AreaQuickNav';
 import AreaListings from '@/views/washington/components/AreaListings';
 import MarketReport from '@/views/washington/components/MarketReport';
-import SchoolsInArea from '@/views/washington/components/SchoolsInArea';
 import AroundTheArea from '@/views/washington/components/AroundTheArea';
-import NewsAdvice from '@/views/washington/components/NewsAdvice';
 import {
   areaOptions,
   aroundCategories,
   aroundCopy,
   marketReport,
-  newsCopy,
-  newsPosts,
   rentalListingsLead,
-  saleListingsLead,
-  schoolFilters,
-  schools,
-  schoolsCopy,
 } from '@/mocks/alexandriaData';
 import CityHubSection from '@/views/city-hub/CityHubSection';
 import { alexandriaHub } from '@/mocks/cityHubs';
@@ -43,21 +35,8 @@ export default function Alexandria() {
         <CityHubSection hub={alexandriaHub} />
         <AreaQuickNav areas={areaOptions} defaultLabel="Alexandria" />
         <AreaListings
-          id="featured-listings"
-          index="02"
-          eyebrow={saleListingsLead.eyebrow}
-          titleLead={saleListingsLead.titleLead}
-          titleAccent={saleListingsLead.titleAccent}
-          text={saleListingsLead.text}
-          match={inArea}
-          viewAllHref={saleListingsLead.viewAllHref}
-          variant="sale"
-          tone="light"
-          areaName="Alexandria, VA"
-        />
-        <AreaListings
           id="rentals"
-          index="03"
+          index="02"
           eyebrow={rentalListingsLead.eyebrow}
           titleLead={rentalListingsLead.titleLead}
           titleAccent={rentalListingsLead.titleAccent}
@@ -70,9 +49,7 @@ export default function Alexandria() {
         />
         <MarketReport data={marketReport} />
         <CarlyleSection />
-        <SchoolsInArea filters={schoolFilters} items={schools} copy={schoolsCopy} />
         <AroundTheArea categories={aroundCategories} copy={aroundCopy} />
-        <NewsAdvice copy={newsCopy} posts={newsPosts} />
         <CtaV2 />
       </main>
       <FooterV2 linkBase="/" />

@@ -8,21 +8,13 @@ import FallsChurchHero from '@/views/falls-church/components/FallsChurchHero';
 import AreaQuickNav from '@/views/washington/components/AreaQuickNav';
 import AreaListings from '@/views/washington/components/AreaListings';
 import MarketReport from '@/views/washington/components/MarketReport';
-import SchoolsInArea from '@/views/washington/components/SchoolsInArea';
 import AroundTheArea from '@/views/washington/components/AroundTheArea';
-import NewsAdvice from '@/views/washington/components/NewsAdvice';
 import {
   areaOptions,
   aroundCategories,
   aroundCopy,
   marketReport,
-  newsCopy,
-  newsPosts,
   rentalListingsLead,
-  saleListingsLead,
-  schoolFilters,
-  schools,
-  schoolsCopy,
 } from '@/mocks/fallsChurchData';
 import type { Listing } from '@/views/properties/types';
 
@@ -39,21 +31,8 @@ export default function FallsChurch() {
         <FallsChurchHero />
         <AreaQuickNav areas={areaOptions} defaultLabel="Falls Church" />
         <AreaListings
-          id="featured-listings"
-          index="02"
-          eyebrow={saleListingsLead.eyebrow}
-          titleLead={saleListingsLead.titleLead}
-          titleAccent={saleListingsLead.titleAccent}
-          text={saleListingsLead.text}
-          match={inArea}
-          viewAllHref={saleListingsLead.viewAllHref}
-          variant="sale"
-          tone="light"
-          areaName="Falls Church, VA"
-        />
-        <AreaListings
           id="rentals"
-          index="03"
+          index="02"
           eyebrow={rentalListingsLead.eyebrow}
           titleLead={rentalListingsLead.titleLead}
           titleAccent={rentalListingsLead.titleAccent}
@@ -65,9 +44,7 @@ export default function FallsChurch() {
           areaName="Falls Church, VA"
         />
         <MarketReport data={marketReport} />
-        <SchoolsInArea filters={schoolFilters} items={schools} copy={schoolsCopy} />
         <AroundTheArea categories={aroundCategories} copy={aroundCopy} />
-        <NewsAdvice copy={newsCopy} posts={newsPosts} />
         <CtaV2 />
       </main>
       <FooterV2 linkBase="/" />

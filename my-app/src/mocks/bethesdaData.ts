@@ -21,11 +21,8 @@ export const bethesdaHero = {
 
 // Quick-jump band beneath the hero (mirrors the live area-navigation bar).
 export const quickLinks = [
-  { label: 'Featured Listings', href: '#featured-listings' },
   { label: 'Market Report', href: '#market-report' },
-  { label: 'Top Schools', href: '#top-schools' },
   { label: 'Around The Area', href: '#the-area' },
-  { label: 'Local Advice', href: '#advice' },
 ];
 
 // Area options listed in the source area dropdown.
