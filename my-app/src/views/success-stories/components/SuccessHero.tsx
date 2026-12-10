@@ -12,7 +12,7 @@ export default function SuccessHero() {
         src={successStoriesHero.image}
         alt="A happy BW Metro Properties client — the people behind the success stories"
         title="BW Metro Properties Success Stories"
-        className="v2-kenburns absolute inset-0 h-full w-full object-cover object-top"
+        className="v2-kenburns absolute inset-0 h-full w-full object-cover object-[center_72%]"
       />
       <div className="v2-scrim absolute inset-0" aria-hidden="true" />
       <div className="v2-grain absolute inset-0" aria-hidden="true" />
