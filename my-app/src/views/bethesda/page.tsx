@@ -15,7 +15,7 @@ import {
   aroundCopy,
   marketReport,
 } from '@/mocks/bethesdaData';
-import CityHubSection from '@/views/city-hub/CityHubSection';
+import CityHubSection, { CityHubFaq } from '@/views/city-hub/CityHubSection';
 import { bethesdaHub } from '@/mocks/cityHubs';
 import type { Listing } from '@/views/properties/types';
 
@@ -48,6 +48,7 @@ export default function Bethesda() {
         <MarketReport data={marketReport} />
         <AroundTheArea categories={aroundCategories} copy={aroundCopy} />
         <CtaV2 />
+        <CityHubFaq hub={bethesdaHub} />
       </main>
       <FooterV2 linkBase="/" />
     </div>

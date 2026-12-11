@@ -47,8 +47,8 @@ const H3 = ({ children }: { children: ReactNode }) => (
 /**
  * City hub editorial block (November 2026 briefs): intro, at-a-glance,
  * neighborhood grid, choosing table, buying notes, transit, market, Brandon,
- * FAQ (all answers visible) and a closing CTA. Sits between the hero and the
- * template listing / market / schools modules.
+ * Sits between the hero and the template listing / market modules. The FAQ
+ * is a separate export (CityHubFaq) placed at the bottom of the page.
  */
 export default function CityHubSection({ hub }: { hub: CityHub }) {
   return (
@@ -60,7 +60,7 @@ export default function CityHubSection({ hub }: { hub: CityHub }) {
               <P text={hub.intro} />
               <P text={hub.hoods.intro} />
               <div className="mt-8 flex flex-wrap gap-3">
-                <CtaButton href="#featured-listings">See Listings</CtaButton>
+                <CtaButton href="#listings">See Listings</CtaButton>
                 <GhostButton href="/get-in-touch">Talk With Brandon</GhostButton>
               </div>
             </SectionTitle>
@@ -175,6 +175,13 @@ export default function CityHubSection({ hub }: { hub: CityHub }) {
         </div>
       </section>
 
+    </>
+  );
+}
+
+/** City FAQ and links to the other city guides; sits last on the page, above the footer. */
+export function CityHubFaq({ hub }: { hub: CityHub }) {
+  return (
       <section id="faq" className="scroll-mt-28 bg-background-100 px-5 py-24 md:px-10">
         <div className="mx-auto max-w-[1080px]">
           <Reveal>
@@ -191,15 +198,6 @@ export default function CityHubSection({ hub }: { hub: CityHub }) {
             ))}
           </dl>
 
-          <Reveal className="mt-16 rounded-[26px] bg-foreground-950 p-8 md:p-12">
-            <h2 className="font-heading text-[28px] leading-tight text-background-50 md:text-[38px]">{hub.cta.title}</h2>
-            <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-background-200">{hub.cta.text}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <CtaButton href="/properties">{hub.cta.button}</CtaButton>
-              <GhostButton href="/schedule" tone="light">Schedule a Call</GhostButton>
-            </div>
-          </Reveal>
-
           <nav aria-label="Other city guides" className="mt-12">
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-foreground-500">Other city guides</p>
             <ul className="mt-4 flex flex-wrap gap-3">
@@ -214,6 +212,5 @@ export default function CityHubSection({ hub }: { hub: CityHub }) {
           </nav>
         </div>
       </section>
-    </>
   );
 }

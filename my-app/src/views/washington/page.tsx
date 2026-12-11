@@ -11,7 +11,7 @@ import MarketReport from '@/views/washington/components/MarketReport';
 import AroundTheArea from '@/views/washington/components/AroundTheArea';
 import {
 } from '@/mocks/washingtonData';
-import CityHubSection from '@/views/city-hub/CityHubSection';
+import CityHubSection, { CityHubFaq } from '@/views/city-hub/CityHubSection';
 import { washingtonHub } from '@/mocks/cityHubs';
 import type { Listing } from '@/views/properties/types';
 
@@ -43,6 +43,7 @@ export default function Washington() {
         <MarketReport />
         <AroundTheArea />
         <CtaV2 />
+        <CityHubFaq hub={washingtonHub} />
       </main>
       <FooterV2 linkBase="/" />
     </div>
