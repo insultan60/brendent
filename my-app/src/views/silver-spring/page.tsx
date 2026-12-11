@@ -47,8 +47,8 @@ export default function SilverSpring() {
         />
         <MarketReport data={marketReport} />
         <AroundTheArea categories={aroundCategories} copy={aroundCopy} />
-        <CtaV2 />
         <CityHubFaq hub={silverSpringHub} />
+        <CtaV2 />
       </main>
       <FooterV2 linkBase="/" />
     </div>

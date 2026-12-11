@@ -179,7 +179,7 @@ export default function CityHubSection({ hub }: { hub: CityHub }) {
   );
 }
 
-/** City FAQ and links to the other city guides; sits last on the page, above the footer. */
+/** City FAQ and links to the other city guides; sits just above the closing CTA. */
 export function CityHubFaq({ hub }: { hub: CityHub }) {
   return (
       <section id="faq" className="scroll-mt-28 bg-background-100 px-5 py-24 md:px-10">

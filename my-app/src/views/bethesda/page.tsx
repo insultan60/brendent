@@ -47,8 +47,8 @@ export default function Bethesda() {
         />
         <MarketReport data={marketReport} />
         <AroundTheArea categories={aroundCategories} copy={aroundCopy} />
-        <CtaV2 />
         <CityHubFaq hub={bethesdaHub} />
+        <CtaV2 />
       </main>
       <FooterV2 linkBase="/" />
     </div>

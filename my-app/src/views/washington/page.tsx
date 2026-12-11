@@ -42,8 +42,8 @@ export default function Washington() {
         />
         <MarketReport />
         <AroundTheArea />
-        <CtaV2 />
         <CityHubFaq hub={washingtonHub} />
+        <CtaV2 />
       </main>
       <FooterV2 linkBase="/" />
     </div>

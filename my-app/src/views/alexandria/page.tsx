@@ -49,8 +49,8 @@ export default function Alexandria() {
         <MarketReport data={marketReport} />
         <CarlyleSection />
         <AroundTheArea categories={aroundCategories} copy={aroundCopy} />
-        <CtaV2 />
         <CityHubFaq hub={alexandriaHub} />
+        <CtaV2 />
       </main>
       <FooterV2 linkBase="/" />
     </div>
